@@ -1,0 +1,7 @@
+langchain
+langchain-community
+langchain_openai
+bs4 
+chromadb
+datasets 
+transformers

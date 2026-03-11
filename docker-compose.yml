@@ -1,0 +1,26 @@
+services:
+  iris:
+    image: containers.intersystems.com/intersystems/iris-community:latest-preview
+    ports:
+      - 1972:1972
+    environment:
+      - ISC_CPF_MERGE_FILE=/home/irisowner/cpf/merge.cpf
+    volumes:
+      - ./UserCPF:/home/irisowner/cpf
+
+  webgateway:
+    image: irepo.intersystems.com/intersystems/webgateway:2025.3
+    init: true
+    container_name: webgateway
+    hostname: webgateway
+    ports:
+    - "8882:80"
+    - "8883:443"
+    environment:
+    - ISC_DATA_DIRECTORY=/webgateway/durable
+    - ISC_CSP_CONF_FILE=/webgateway-shared/CSP.conf
+    - ISC_CSP_INI_FILE=/webgateway-shared/CSP.ini
+    volumes:
+    - type: bind
+      source: ./webgateway
+      target: /webgateway-shared

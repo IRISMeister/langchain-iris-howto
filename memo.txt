@@ -1,0 +1,46 @@
+langchain-irisをclone & ビルドする
+$ git clone https://github.com/caretdev/langchain-iris
+$ cd langchain-iris
+$ python3 -m venv venv
+$ source venv/bin/activate
+(venv) $ pip install .
+(venv) $ pip list | grep iris
+langchain-iris           0.2.3
+sqlalchemy-iris          0.18.1
+
+本レポジトリをcloneする
+$ git clone https://github.com/irismeister/langchain-iris-howto
+$ cd langchain-iris-howto
+$ source ../langchain-iris/venv/bin/activate
+(venv) $ pip install -r requirements.txt
+
+vscodeでpython環境をlangchain-iris/venvに切り替えるとデバッグ可能になる
+
+# 接続先になるIRISの起動 2026.1~
+$ docker compose up -d
+
+(venv) $ python langchain-iris-and-chroma.py
+
+下記はいずれもエラーになる。
+dataset_test.py
+dataset_test2.py
+
+```
+Exception during reset or similar
+Traceback (most recent call last):
+  File "/home/irismeister/git/langchain-iris/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 986, in _finalize_fairy
+    fairy._reset(
+  File "/home/irismeister/git/langchain-iris/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1441, in _reset
+    pool._dialect.do_rollback(self)
+  File "/home/irismeister/git/langchain-iris/venv/lib/python3.12/site-packages/sqlalchemy_iris/base.py", line 1208, in do_rollback
+    connection.rollback()
+  File "/home/irismeister/git/langchain-iris/venv/lib/python3.12/site-packages/intersystems_iris/_IRISConnection.py", line 491, in rollback
+    self._out_message.wire._write_header(intersystems_iris.dbapi._Message.ROLLBACK)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute '_Message'
+```
+
+ToDo 
+vectordb の汎用ベンチマーク
+https://milvus.io/ja/blog/benchmarks-lie-vector-dbs-deserve-a-real-test.md
+
